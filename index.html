@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ҳисоби андозҳо ва дивиденди ҶДММ</title>
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#1c2a26;--mute:#5f6f69;--line:#d6ddd8;--acc:#1f6f5c;--accbg:#e2f0eb;--warn:#a23b2a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b19;--card:#1d2724;--ink:#e6efeb;--mute:#9fb0a9;--line:#32403b;--acc:#5fc0a5;--accbg:#22382f;--warn:#e58a78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141b19;--card:#1d2724;--ink:#e6efeb;--mute:#9fb0a9;--line:#32403b;--acc:#5fc0a5;--accbg:#22382f;--warn:#e58a78;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}
+h1{font-size:1.55rem;line-height:1.25;margin:0 0 6px}
+.lead{color:var(--mute);margin:0;max-width:64ch}
+.lang{display:flex;gap:0;border:1px solid var(--acc);border-radius:6px;overflow:hidden}
+.lang button{font:inherit;font-size:.9rem;padding:6px 14px;border:0;background:transparent;color:var(--acc);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--acc);color:var(--card)}
+.lang button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
+h2{font-size:1.05rem;margin:0 0 12px}
+label{display:block;margin:0 0 12px;font-size:.92rem}
+label span{display:block;font-weight:bold}
+label small{display:block;color:var(--mute);font-size:.8rem;line-height:1.3;margin-top:2px}
+input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);margin-top:4px}
+input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px;font-size:.92rem}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.85rem;color:var(--mute);border-bottom:2px solid var(--ink)}
+tr.grp td{text-align:left;font-weight:bold;background:var(--accbg);color:var(--acc)}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+td small{display:block;color:var(--mute);font-size:.75rem;font-weight:normal;text-align:left}
+tr.key td{font-weight:bold;font-size:1.02rem;background:var(--accbg)}
+tr.key td.n{color:var(--acc)}
+.neg{color:var(--warn)}
+tbody tr td.n.chg{background:#ffe96b;color:#1c2a26}
+#fxw{margin-top:20px;border-top:2px solid var(--ink);padding-top:12px}#fxw h3{font-size:1rem;margin:0 0 8px}
+.fxb{padding:6px 0;border-bottom:1px solid var(--line);font-size:.86rem}.fxb b{display:block}
+.fx{font-variant-numeric:tabular-nums;color:var(--mute);padding:1px 4px;overflow-wrap:anywhere}.fx i{font-style:normal;font-weight:bold;color:var(--ink)}
+.fx.chg{background:#ffe96b;color:#1c2a26}.fx.chg i{color:#1c2a26}
+td .fx{display:block;font-size:.75rem;font-weight:normal;text-align:left;margin-top:2px}
+.exbox{border-left:3px solid var(--accbg);padding-left:10px;margin:-4px 0 14px}.exbox b{font-size:.85rem}
+.ex{display:flex;gap:6px;align-items:center;margin:6px 0}.ex span{flex:1;font-size:.88rem}.ex input{width:130px;margin:0;text-align:right}.ex #newn{flex:1;width:auto;text-align:left}
+.ex button{font:inherit;font-size:.85rem;padding:6px 10px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:4px;cursor:pointer}
+.note{color:var(--mute);font-size:.82rem;margin:12px 0 0}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1 id="h1"></h1><p class="lead" id="lead"></p></div>
+<div class="lang" role="group" aria-label="Забон / Язык">
+<button type="button" data-l="0" aria-pressed="true">Тоҷикӣ</button>
+<button type="button" data-l="1" aria-pressed="false">Русский</button>
+</div>
+</header>
+<div class="grid">
+<section>
+<h2 id="h2in"></h2>
+<div id="inputs"></div>
+</section>
+<section>
+<h2 id="h2out"></h2>
+<div class="wrap"><table>
+<thead><tr><th id="th0"></th><th id="th1"></th><th id="th2"></th></tr></thead>
+<tbody id="out"></tbody>
+</table></div>
+<p class="note" id="note"></p>
+</section>
+</div>
+</main>
+<script>
+(function(){
+var T={
+title:["Ҳисоби андозҳо ва дивиденди ҶДММ (Тоҷикистон)","Расчёт налогов и дивидендов ООО (Таджикистан)"],
+lead:["Параметрҳоро тағйир диҳед, ҳарду нақшаи фурӯш дарҳол аз нав ҳисоб мешаванд. Формулаҳо ҳамонанд, ки дар файли Excel-и шумо. Маблағҳо бо сомонӣ.","Измените параметры, и обе схемы продажи пересчитаются сразу. Формулы те же, что в вашем файле Excel. Суммы в сомони."],
+inp:["Маълумоти аввалия","Исходные данные"],
+res:["Натиҷаҳо","Результаты"],
+fx:["Тарзи ҳисоб бо маблағҳо","Как посчитано, с суммами"],
+ind:["Нишондиҳанда","Показатель"],
+v1:["Вариант 1: фоида бо фоиз бе ААИ","Вариант 1: наценка сверху, без НДС"],
+v2:["Вариант 2: маблағ бо ААИ дар дохил","Вариант 2: сумма с НДС внутри"],
+note:["Агар фоида пеш аз андозбандӣ манфӣ бошад, андоз аз даромад ва андоз аз дивиденд сифр гирифта мешаванд (дар файли Excel чунин санҷиш нест). Ин модели ҳисобист, на маслиҳати андоз: меъёрҳо ва тартибро дар мақомоти андоз аниқ кунед.","Если прибыль до налогообложения отрицательна, налог на доходы и налог на дивиденды принимаются равными нулю (в Excel-файле такой проверки нет). Это расчётная модель, а не налоговая консультация: ставки и порядок уточняйте в налоговом органе."]};
+var F=[
+["cv","Арзиши гумрукии партия","Таможенная стоимость партии","Асос барои боҷи гумрукӣ ва ААИ-и воридотӣ","База для пошлины и импортного НДС","1000000"],
+["duty","Боҷи гумрукии воридотӣ, %","Ввозная пошлина, %","0% барои ИДМ (бо СТ-1), масалан 10% барои дигар кишварҳо","0% для СНГ (с СТ-1), например 10% для прочих стран","10"],
+["fee","Ҳаққи гумрук барои расмиёт","Таможенный сбор за оформление","Тақрибан 450 доллар аз рӯи қурби Бонки миллии Тоҷикистон","Ориентир около $450 по курсу НБТ","4190"],
+["vat","Меъёри ААИ (андоз аз арзиши иловашуда), %","Ставка НДС, %","14% дар соли 2026 (13% аз соли 2027, аз рӯи файли шумо)","14% в 2026 г. (13% с 2027 г., по вашему файлу)","14"],
+["mk","Фоида бо фоиз ҳангоми фурӯш (вариант 1), %","Наценка при продаже (вариант 1), %","Ба арзиши гумрукӣ илова мешавад","Прибавляется к таможенной стоимости","20"],
+["tot","Даромад аз харидор бо ААИ (вариант 2)","Выручка от покупателя с НДС (вариант 2)","Маблағи собити фурӯш бо ҳисоби ААИ","Фиксированная сумма продажи с учётом НДС","12000000"],
+["cit","Андоз аз даромади шахсони ҳуқуқӣ, %","Налог на доходы юр. лиц, %","","","25"],
+["div","Андоз аз дивиденд, %","Налог на дивиденды, %","","","14"],
+["opx","Хароҷоти дигари амалиётӣ","Прочие операционные расходы","Ҷамъи рӯйхати хароҷоти зерин","Сумма списка расходов ниже","0"]];
+var R=[
+["g","Расмиёти гумрукӣ ва харид","Таможенное оформление и закупка"],
+["cv","Арзиши гумрукии мол","Таможенная стоимость товара","Харид ва интиқол то сарҳади ҶТ","Закупка плюс доставка до границы РТ"],
+["duty","Боҷи гумрукии воридотӣ","Ввозная таможенная пошлина","Арзиши гумрукӣ × меъёри боҷ","Таможенная стоимость × ставка пошлины"],
+["fee","Ҳаққи гумрук","Таможенный сбор","Ҳаққи собит ҳангоми расмиёт","Фиксированный сбор при оформлении"],
+["ivat","ААИ-и воридотӣ (дар гумрук пардохт шудааст)","Импортный НДС (уплачен на таможне)","(Арзиши гумрукӣ + боҷ) × меъёри ААИ","(Таможенная стоимость + пошлина) × ставка НДС"],
+["cust","Ҷамъи пардохтҳо дар гумрук","Итого платежей на таможне","Боҷ + ҳаққ + ААИ-и воридотӣ","Пошлина + сбор + импортный НДС"],
+["g","Фурӯши мол дар дохили Тоҷикистон","Реализация товара внутри Таджикистана"],
+["net","Даромад аз фурӯш бе ААИ","Выручка от реализации без НДС","Вар. 1: харид + фоида бо фоиз; вар. 2: маблағ бе ААИ","Вар. 1: закупка + наценка; вар. 2: сумма за вычетом НДС"],
+["ovat","ААИ-и ҳисобшуда аз фурӯш","Исходящий НДС с продаж","Даромад бе ААИ × меъёри ААИ","Выручка без НДС × ставка НДС"],
+["buyers","Маблағи умумӣ аз харидорон (бо ААИ)","Итоговая сумма от покупателей (с НДС)","Пардохти пурра аз харидорон","Полная оплата от покупателей"],
+["g","Андозҳо, фоидаи соф ва дивиденд","Налоги, чистая прибыль и дивиденды"],
+["vatpay","ААИ барои пардохт ба буҷет","НДС к доплате в бюджет","ААИ-и ҳисобшуда − ААИ-и воридотӣ (ҳисобкунӣ)","Исходящий НДС − импортный НДС (зачёт)"],
+["cost","Арзиши аслӣ ва хароҷоти амалиётӣ","Себестоимость и операционные расходы","Мол + боҷ + ҳаққ + хароҷоти дигар","Товар + пошлина + сбор + прочие расходы"],
+["pbt","Фоида пеш аз андозбандӣ","Прибыль до налогообложения","Даромад бе ААИ − хароҷот","Выручка без НДС − расходы"],
+["tax","Андоз аз даромади шахсони ҳуқуқӣ","Налог на доходы юридических лиц","Фоида пеш аз андоз × меъёр","Прибыль до налогообложения × ставка"],
+["np","Фоидаи софи ҶДММ пас аз андоз","Чистая прибыль ООО после налога","Асос барои тақсими дивиденд","База для распределения дивидендов"],
+["dtax","Андоз аз дивиденд","Налог на дивиденды","Фоидаи соф × меъёр","Чистая прибыль × ставка"],
+["nd","Дивиденди софи таъсисдиҳандагон","Чистые дивиденды учредителям","Бақия пас аз ҳамаи андозҳо","Остаток после всех налогов","key"],
+["all","Ҷамъи андоз ва ҳаққҳо ба буҷет","Всего налогов и сборов в бюджет","Боҷ + ҳаққ + ҳамаи ААИ + андоз аз даромад + андоз аз дивиденд","Пошлина + сбор + весь НДС + налог на доходы + налог на дивиденды","key"]];
+var L=0,el={},$=function(i){return document.getElementById(i)};
+try{if(localStorage.getItem("lang")==="1")L=1}catch(e){}
+var html="";
+F.forEach(function(x){html+='<label><span data-f="'+x[0]+'"></span><input id="'+x[0]+'" type="text" inputmode="decimal" autocomplete="off" value="'+x[5]+'"><small data-h="'+x[0]+'"></small></label>'});
+$("inputs").innerHTML=html;
+function nf(s,fin){s=s.replace(/[^\d.,]/g,"");var i=s.search(/[.,]/),ip=i<0?s:s.slice(0,i),dp=i<0?null:s.slice(i+1).replace(/[^\d]/g,"").slice(0,2);ip=ip.replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,"\u00A0");if(fin){ip=ip||"0";dp=((dp||"")+"00").slice(0,2)}return dp===null?ip:ip+","+dp}
+F.forEach(function(x){var e=$(x[0]);el[x[0]]=e;e.value=nf(e.value,true);
+e.addEventListener("input",function(){var p=e.selectionStart,k=e.value.slice(0,p).replace(/[^\d.,]/g,"").length;e.value=nf(e.value,false);var n=0,q=0;while(q<e.value.length&&n<k){if(/[\d,]/.test(e.value[q]))n++;q++}e.setSelectionRange(q,q);render()});
+e.addEventListener("blur",function(){e.value=nf(e.value,true);render()})});
+function g(i){var v=parseFloat(el[i].value.replace(/\s/g,"").replace(",","."));return isFinite(v)?v:0}
+var EL=['Рӯйхати хароҷот','Список расходов'],EP=['Номи хароҷоти нав','Название новой статьи'],EA=['+ Илова кардан','+ Добавить'],ED=['Нест кардан','Удалить'];
+var E=[['Иҷора','Аренда'],['Логистика','Логистика'],['Музди меҳнат','Зарплата'],['Хизматрасонии коммуналӣ ва алоқа','Коммунальные услуги и связь'],['Хароҷоти дигар','Прочие расходы']].map(function(n){return {n:n,v:0}});
+function pv(s){var v=parseFloat(s.replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:0}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sumE(){var s=0;E.forEach(function(r){s+=r.v});el.opx.value=nf(s.toFixed(2),true)}
+function bf(e,cb){e.addEventListener('input',function(){var p=e.selectionStart,k=e.value.slice(0,p).replace(/[^\d.,]/g,'').length;e.value=nf(e.value,false);var n=0,q=0;while(q<e.value.length&&n<k){if(/[\d,]/.test(e.value[q]))n++;q++}e.setSelectionRange(q,q);cb()});e.addEventListener('blur',function(){e.value=nf(e.value,true);cb()})}
+function renderE(){
+var h='<div class="exbox"><b>'+EL[L]+'</b>';
+E.forEach(function(r,i){var c=typeof r.n==='string';h+='<div class="ex"><span>'+esc(c?r.n:r.n[L])+'</span><input type="text" inputmode="decimal" autocomplete="off" data-i="'+i+'" value="'+nf(r.v.toFixed(2),true)+'">'+(c?'<button type="button" data-d="'+i+'" title="'+ED[L]+'" aria-label="'+ED[L]+'">×</button>':'')+'</div>'});
+h+='<div class="ex"><input type="text" id="newn" placeholder="'+EP[L]+'" aria-label="'+EP[L]+'"><button type="button" id="adde">'+EA[L]+'</button></div></div>';
+$('exp').innerHTML=h;
+$('exp').querySelectorAll('[data-i]').forEach(function(e){var i=+e.dataset.i;bf(e,function(){E[i].v=pv(e.value);sumE();render()})});
+$('exp').querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){E.splice(+b.dataset.d,1);renderE();sumE();render()})});
+function add(){var n=$('newn').value.trim();if(!n)return;E.push({n:n,v:0});renderE();sumE();render();var a=$('exp').querySelectorAll('[data-i]');a[a.length-1].focus()}
+$('adde').addEventListener('click',add);
+$('newn').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();add()}})}
+el.opx.closest('label').insertAdjacentHTML('afterend','<div id="exp"></div>');el.opx.readOnly=true;
+function f(x){return x.toLocaleString(L?"ru-RU":"tg-TJ",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function calc(net,p){
+var duty=p.cv*p.d,ivat=(p.cv+duty)*p.v,ovat=net*p.v,vatpay=ovat-ivat,cost=p.cv+duty+p.fee+p.opx,pbt=net-cost,
+tax=Math.max(0,pbt)*p.c,np=pbt-tax,dtax=Math.max(0,np)*p.dv;
+return {cv:p.cv,duty:duty,fee:p.fee,ivat:ivat,cust:duty+p.fee+ivat,net:net,ovat:ovat,buyers:net+ovat,vatpay:vatpay,cost:cost,pbt:pbt,tax:tax,np:np,dtax:dtax,nd:np-dtax,all:duty+p.fee+ivat+vatpay+tax+dtax}}
+function texts(){
+document.documentElement.lang=L?"ru":"tg";document.title=T.title[L];
+$("h1").textContent=T.title[L];$("lead").textContent=T.lead[L];$("h2in").textContent=T.inp[L];$("h2out").textContent=T.res[L];
+$("th0").textContent=T.ind[L];$("th1").textContent=T.v1[L];$("th2").textContent=T.v2[L];$("note").textContent=T.note[L];
+F.forEach(function(x){document.querySelector('[data-f="'+x[0]+'"]').textContent=x[1+L];document.querySelector('[data-h="'+x[0]+'"]').textContent=x[3+L]});
+document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.l===L))})}
+function fx(a,b){
+var m=f,P=function(i){return String(+g(i).toFixed(4))+'%'},ls=L?' (убыток: налог 0)':' (зиён: андоз 0)';
+var o={
+duty:function(A){return m(A.cv)+' × '+P('duty')+' = '+m(A.duty)},
+ivat:function(A){return '('+m(A.cv)+' + '+m(A.duty)+') × '+P('vat')+' = '+m(A.ivat)},
+cust:function(A){return m(A.duty)+' + '+m(A.fee)+' + '+m(A.ivat)+' = '+m(A.cust)},
+net:function(A,v){return v===1?m(A.cv)+' × (1 + '+P('mk')+') = '+m(A.net):m(g('tot'))+' ÷ (1 + '+P('vat')+') = '+m(A.net)},
+ovat:function(A){return m(A.net)+' × '+P('vat')+' = '+m(A.ovat)},
+buyers:function(A){return m(A.net)+' + '+m(A.ovat)+' = '+m(A.buyers)},
+vatpay:function(A){return m(A.ovat)+' − '+m(A.ivat)+' = '+m(A.vatpay)},
+cost:function(A){return m(A.cv)+' + '+m(A.duty)+' + '+m(A.fee)+' + '+m(g('opx'))+' = '+m(A.cost)},
+pbt:function(A){return m(A.net)+' − '+m(A.cost)+' = '+m(A.pbt)},
+tax:function(A){return m(A.pbt)+' × '+P('cit')+' = '+m(A.tax)+(A.pbt<0?ls:'')},
+np:function(A){return m(A.pbt)+' − '+m(A.tax)+' = '+m(A.np)},
+dtax:function(A){return m(A.np)+' × '+P('div')+' = '+m(A.dtax)+(A.np<0?ls:'')},
+nd:function(A){return m(A.np)+' − '+m(A.dtax)+' = '+m(A.nd)},
+all:function(A){return m(A.duty)+' + '+m(A.fee)+' + '+m(A.ivat)+' + '+m(A.vatpay)+' + '+m(A.tax)+' + '+m(A.dtax)+' = '+m(A.all)}};
+var X={};
+R.forEach(function(r){var id=r[0];if(id==='g'||!o[id])return;
+var s1=o[id](a,1),s2=o[id](b,2),c1=HL[id+'1']?' chg':'',c2=HL[id+'2']?' chg':'';
+X[id]=s1===s2?'<span class="fx'+(c1||c2)+'">'+s1+'</span>':'<span class="fx'+c1+'"><i>1:</i> '+s1+'</span><span class="fx'+c2+'"><i>2:</i> '+s2+'</span>'});
+return X}
+var PV={},HL={};
+function render(){
+var p={cv:g("cv"),d:g("duty")/100,fee:g("fee"),v:g("vat")/100,opx:g("opx"),c:g("cit")/100,dv:g("div")/100};
+var a=calc(p.cv*(1+g("mk")/100),p),b=calc(g("tot")/(1+p.v),p),h="";
+var nw={},ch={},any=false,k;R.forEach(function(r){if(r[0]!=="g"){nw[r[0]+"1"]=a[r[0]];nw[r[0]+"2"]=b[r[0]]}});
+for(k in nw){if(PV[k]!==undefined&&Math.abs(PV[k]-nw[k])>0.004){ch[k]=1;any=true}}
+if(any)HL=ch;PV=nw;
+var X=fx(a,b);
+R.forEach(function(r){
+if(r[0]==="g"){h+='<tr class="grp"><td colspan="3">'+r[1+L]+'</td></tr>';return}
+var x=a[r[0]],y=b[r[0]];
+h+='<tr'+(r[5]?' class="key"':'')+'><td>'+r[1+L]+'<small>'+r[3+L]+'</small>'+(X[r[0]]||'')+'</td><td class="n'+(x<0?' neg':'')+(HL[r[0]+"1"]?' chg':'')+'">'+f(x)+'</td><td class="n'+(y<0?' neg':'')+(HL[r[0]+"2"]?' chg':'')+'">'+f(y)+'</td></tr>'});
+$("out").innerHTML=h}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){
+L=+b.dataset.l;try{localStorage.setItem("lang",String(L))}catch(e){}texts();renderE();render()})});
+texts();renderE();render();
+})();
+</script>
+</body>
+</html>
