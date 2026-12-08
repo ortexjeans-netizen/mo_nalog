@@ -54,6 +54,11 @@ td .fx{display:block;font-size:.75rem;font-weight:normal;text-align:left;margin-
 .ex{display:flex;gap:6px;align-items:center;margin:6px 0}.ex span{flex:1;font-size:.88rem}.ex input{width:130px;margin:0;text-align:right}.ex #newn{flex:1;width:auto;text-align:left}
 .ex button{font:inherit;font-size:.85rem;padding:6px 10px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:4px;cursor:pointer}
 .note{color:var(--mute);font-size:.82rem;margin:12px 0 0}
+.gr{margin:6px 0;border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+.gr summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;font-weight:bold;font-size:.88rem;padding:4px 0}
+.gr summary b{font-variant-numeric:tabular-nums;color:var(--acc);font-size:.85rem}
+.gr .ex{margin:6px 0 6px 12px}
+.ex.addr{flex-wrap:wrap}.ex select{font:inherit;font-size:.85rem;padding:6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);max-width:170px}
 </style>
 </head>
 <body>
@@ -134,19 +139,27 @@ e.addEventListener("input",function(){var p=e.selectionStart,k=e.value.slice(0,p
 e.addEventListener("blur",function(){e.value=nf(e.value,true);render()})});
 function g(i){var v=parseFloat(el[i].value.replace(/\s/g,"").replace(",","."));return isFinite(v)?v:0}
 var EL=['Рӯйхати хароҷот','Список расходов'],EP=['Номи хароҷоти нав','Название новой статьи'],EA=['+ Илова кардан','+ Добавить'],ED=['Нест кардан','Удалить'];
-var E=[['Иҷора','Аренда'],['Логистика','Логистика'],['Музди меҳнат','Зарплата'],['Хизматрасонии коммуналӣ ва алоқа','Коммунальные услуги и связь'],['Хадамоти оташнишонӣ','Пожарная служба'],['Тоҷикстандарт','Таджикстандарт'],['Экология','Экология'],['КВД Хуҷандводоканал','КВД Хуҷандводоканал'],['Хизматрасонии дастгоҳи кассавӣ','Услуги кассовый аппарат'],['Ҷаримаҳо','Штрафы'],['Хароҷоти дигар','Прочие расходы']].map(function(n){return {n:n,v:0}});
+var E=[['Иҷора','Аренда',0],['Логистика','Логистика',2],['Музди меҳнат','Зарплата',2],['Хизматрасонии коммуналӣ ва алоқа','Коммунальные услуги и связь',0],['Хадамоти оташнишонӣ','Пожарная служба',1],['Тоҷикстандарт','Таджикстандарт',1],['Экология','Экология',1],['КВД Хуҷандводоканал','КВД Хуҷандводоканал',0],['Хизматрасонии дастгоҳи кассавӣ','Услуги кассовый аппарат',2],['Ҷаримаҳо','Штрафы',1],['Хароҷоти дигар','Прочие расходы',3]].map(function(n){return {n:n.slice(0,2),v:0,g:n[2]}});
+var GR=[['Иҷора ва хизматрасонии коммуналӣ','Аренда и коммунальные услуги'],['Мақомоти назоратӣ ва ҷаримаҳо','Контролирующие органы и штрафы'],['Фаъолияти амалиётӣ','Операционная деятельность'],['Дигар','Прочее']],OPEN=[true,true,true,true],EG=['Гурӯҳ:','Группа:'];
 function pv(s){var v=parseFloat(s.replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:0}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function sumE(){var s=0;E.forEach(function(r){s+=r.v});el.opx.value=nf(s.toFixed(2),true)}
+function gsum(g){var s=0;E.forEach(function(r){if(r.g===g)s+=r.v});return s}
+function sumE(){var s=0;E.forEach(function(r){s+=r.v});el.opx.value=nf(s.toFixed(2),true);
+var x=$('exp');if(x&&x.querySelectorAll)x.querySelectorAll('[data-sub]').forEach(function(b){b.textContent=nf(gsum(+b.dataset.sub).toFixed(2),true)})}
 function bf(e,cb){e.addEventListener('input',function(){var p=e.selectionStart,k=e.value.slice(0,p).replace(/[^\d.,]/g,'').length;e.value=nf(e.value,false);var n=0,q=0;while(q<e.value.length&&n<k){if(/[\d,]/.test(e.value[q]))n++;q++}e.setSelectionRange(q,q);cb()});e.addEventListener('blur',function(){e.value=nf(e.value,true);cb()})}
 function renderE(){
 var h='<div class="exbox"><b>'+EL[L]+'</b>';
-E.forEach(function(r,i){var c=typeof r.n==='string';h+='<div class="ex"><span>'+esc(c?r.n:r.n[L])+'</span><input type="text" inputmode="decimal" autocomplete="off" data-i="'+i+'" value="'+nf(r.v.toFixed(2),true)+'">'+(c?'<button type="button" data-d="'+i+'" title="'+ED[L]+'" aria-label="'+ED[L]+'">×</button>':'')+'</div>'});
-h+='<div class="ex"><input type="text" id="newn" placeholder="'+EP[L]+'" aria-label="'+EP[L]+'"><button type="button" id="adde">'+EA[L]+'</button></div></div>';
+GR.forEach(function(g,gi){
+h+='<details class="gr" data-g="'+gi+'"'+(OPEN[gi]?' open':'')+'><summary><span>'+g[L]+'</span><b data-sub="'+gi+'">'+nf(gsum(gi).toFixed(2),true)+'</b></summary>';
+E.forEach(function(r,i){if(r.g!==gi)return;var c=typeof r.n==='string';
+h+='<div class="ex"><span>'+esc(c?r.n:r.n[L])+'</span><input type="text" inputmode="decimal" autocomplete="off" data-i="'+i+'" value="'+nf(r.v.toFixed(2),true)+'">'+(c?'<button type="button" data-d="'+i+'" title="'+ED[L]+'" aria-label="'+ED[L]+'">\u00d7</button>':'')+'</div>'});
+h+='</details>'});
+h+='<div class="ex addr"><input type="text" id="newn" placeholder="'+EP[L]+'" aria-label="'+EP[L]+'"><select id="newg" aria-label="'+EG[L]+'">'+GR.map(function(g,i){return '<option value="'+i+'"'+(i===GR.length-1?' selected':'')+'>'+g[L]+'</option>'}).join('')+'</select><button type="button" id="adde">'+EA[L]+'</button></div></div>';
 $('exp').innerHTML=h;
 $('exp').querySelectorAll('[data-i]').forEach(function(e){var i=+e.dataset.i;bf(e,function(){E[i].v=pv(e.value);sumE();render()})});
 $('exp').querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){E.splice(+b.dataset.d,1);renderE();sumE();render()})});
-function add(){var n=$('newn').value.trim();if(!n)return;E.push({n:n,v:0});renderE();sumE();render();var a=$('exp').querySelectorAll('[data-i]');a[a.length-1].focus()}
+$('exp').querySelectorAll('details.gr').forEach(function(d){d.addEventListener('toggle',function(){OPEN[+d.dataset.g]=d.open})});
+function add(){var n=$('newn').value.trim(),gi=+$('newg').value;if(!n)return;E.push({n:n,v:0,g:gi});OPEN[gi]=true;renderE();sumE();render();var a=$('exp').querySelector('[data-i="'+(E.length-1)+'"]');if(a)a.focus()}
 $('adde').addEventListener('click',add);
 $('newn').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();add()}})}
 el.opx.closest('label').insertAdjacentHTML('afterend','<div id="exp"></div>');el.opx.readOnly=true;
@@ -210,7 +223,7 @@ if(list&&list.length){
 E=E.filter(function(r){return typeof r.n!=='string'});E.forEach(function(r){r.v=0});
 list.forEach(function(it){var nm=String(it.n).trim(),k=nm.toLowerCase(),t=null;
 E.forEach(function(r){if(typeof r.n==='string'?r.n.toLowerCase()===k:(r.n[0].toLowerCase()===k||r.n[1].toLowerCase()===k))t=r});
-if(!t){t={n:nm,v:0};E.push(t)}t.v=pv(String(it.v));n++})
+if(!t){t={n:nm,v:0,g:GR.length-1};E.push(t)}t.v=pv(String(it.v));n++})
 }else if(d.opx!==undefined){
 E=E.filter(function(r){return typeof r.n!=='string'});E.forEach(function(r){r.v=0});E[E.length-1].v=pv(String(d.opx));n++}
 renderE();sumE();render();return n}
