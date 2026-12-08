@@ -127,7 +127,9 @@ var R=[
 ["np","Фоидаи софи ҶДММ пас аз андоз","Чистая прибыль ООО после налога","Асос барои тақсими дивиденд","База для распределения дивидендов"],
 ["dtax","Андоз аз дивиденд","Налог на дивиденды","Фоидаи соф × меъёр","Чистая прибыль × ставка"],
 ["nd","Дивиденди софи таъсисдиҳандагон","Чистые дивиденды учредителям","Бақия пас аз ҳамаи андозҳо","Остаток после всех налогов","key"],
-["all","Ҷамъи андоз ва ҳаққҳо ба буҷет","Всего налогов и сборов в бюджет","Боҷ + ҳаққ + ҳамаи ААИ + андоз аз даромад + андоз аз дивиденд","Пошлина + сбор + весь НДС + налог на доходы + налог на дивиденды","key"]];
+["all","Ҷамъи андоз ва ҳаққҳо ба буҷет","Всего налогов и сборов в бюджет","Боҷ + ҳаққ + ҳамаи ААИ + андоз аз даромад + андоз аз дивиденд","Пошлина + сбор + весь НДС + налог на доходы + налог на дивиденды","key"],
+["prep","ААИ-и воридотӣ, ки қаблан пардохт шудааст (пешпардохт)","Импортный НДС, уплаченный ранее (предоплата)","Дар гумрук пардохт шуда, аз ҷамъи андозҳо тарҳ мешавад","Уплачен на таможне, вычитается из общей суммы налогов"],
+["rem","Боқимонда барои пардохт ба буҷет","Остаток к уплате в бюджет","Ҷамъи андоз ва ҳаққҳо − ААИ-и воридотӣ (пешпардохт)","Всего налогов и сборов − импортный НДС (предоплата)","key"]];
 var L=0,el={},$=function(i){return document.getElementById(i)};
 try{if(localStorage.getItem("lang")==="1")L=1}catch(e){}
 var html="";
@@ -167,7 +169,7 @@ function f(x){return x.toLocaleString(L?"ru-RU":"tg-TJ",{minimumFractionDigits:2
 function calc(net,p){
 var duty=p.cv*p.d,ivat=(p.cv+duty)*p.v,ovat=net*p.v,vatpay=ovat-ivat,cost=p.cv+duty+p.fee+p.opx,pbt=net-cost,
 tax=Math.max(0,pbt)*p.c,np=pbt-tax,dtax=Math.max(0,np)*p.dv;
-return {cv:p.cv,duty:duty,fee:p.fee,ivat:ivat,cust:duty+p.fee+ivat,net:net,ovat:ovat,buyers:net+ovat,vatpay:vatpay,cost:cost,pbt:pbt,tax:tax,np:np,dtax:dtax,nd:np-dtax,all:duty+p.fee+ivat+vatpay+tax+dtax}}
+return {cv:p.cv,duty:duty,fee:p.fee,ivat:ivat,cust:duty+p.fee+ivat,net:net,ovat:ovat,buyers:net+ovat,vatpay:vatpay,cost:cost,pbt:pbt,tax:tax,np:np,dtax:dtax,nd:np-dtax,all:duty+p.fee+ivat+vatpay+tax+dtax,prep:ivat,rem:duty+p.fee+vatpay+tax+dtax}}
 function texts(){
 document.documentElement.lang=L?"ru":"tg";document.title=T.title[L];
 $("h1").textContent=T.title[L];$("lead").textContent=T.lead[L];$("h2in").textContent=T.inp[L];$("h2out").textContent=T.res[L];
@@ -190,7 +192,9 @@ tax:function(A){return m(A.pbt)+' × '+P('cit')+' = '+m(A.tax)+(A.pbt<0?ls:'')},
 np:function(A){return m(A.pbt)+' − '+m(A.tax)+' = '+m(A.np)},
 dtax:function(A){return m(A.np)+' × '+P('div')+' = '+m(A.dtax)+(A.np<0?ls:'')},
 nd:function(A){return m(A.np)+' − '+m(A.dtax)+' = '+m(A.nd)},
-all:function(A){return m(A.duty)+' + '+m(A.fee)+' + '+m(A.ivat)+' + '+m(A.vatpay)+' + '+m(A.tax)+' + '+m(A.dtax)+' = '+m(A.all)}};
+all:function(A){return m(A.duty)+' + '+m(A.fee)+' + '+m(A.ivat)+' + '+m(A.vatpay)+' + '+m(A.tax)+' + '+m(A.dtax)+' = '+m(A.all)},
+prep:function(A){return '('+m(A.cv)+' + '+m(A.duty)+') × '+P('vat')+' = '+m(A.prep)},
+rem:function(A){return m(A.all)+' − '+m(A.prep)+' = '+m(A.rem)}};
 var X={};
 R.forEach(function(r){var id=r[0];if(id==='g'||!o[id])return;
 var s1=o[id](a,1),s2=o[id](b,2),c1=HL[id+'1']?' chg':'',c2=HL[id+'2']?' chg':'';
