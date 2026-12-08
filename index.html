@@ -46,6 +46,10 @@ tbody tr td.n.chg{background:#ffe96b;color:#1c2a26}
 .fx{font-variant-numeric:tabular-nums;color:var(--mute);padding:1px 4px;overflow-wrap:anywhere}.fx i{font-style:normal;font-weight:bold;color:var(--ink)}
 .fx.chg{background:#ffe96b;color:#1c2a26}.fx.chg i{color:#1c2a26}
 td .fx{display:block;font-size:.75rem;font-weight:normal;text-align:left;margin-top:2px}
+.imp{margin:0 0 14px}.imp button{font:inherit;font-size:.88rem;padding:7px 12px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:4px;cursor:pointer}
+.imp details{margin-top:8px;font-size:.8rem;color:var(--mute)}.imp summary{cursor:pointer}
+.imp pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;font:11px/1.4 monospace;color:var(--ink)}
+#imsg{font-size:.82rem;margin-top:6px;color:var(--acc)}#imsg.err{color:var(--warn)}
 .exbox{border-left:3px solid var(--accbg);padding-left:10px;margin:-4px 0 14px}.exbox b{font-size:.85rem}
 .ex{display:flex;gap:6px;align-items:center;margin:6px 0}.ex span{flex:1;font-size:.88rem}.ex input{width:130px;margin:0;text-align:right}.ex #newn{flex:1;width:auto;text-align:left}
 .ex button{font:inherit;font-size:.85rem;padding:6px 10px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:4px;cursor:pointer}
@@ -64,6 +68,7 @@ td .fx{display:block;font-size:.75rem;font-weight:normal;text-align:left;margin-
 <div class="grid">
 <section>
 <h2 id="h2in"></h2>
+<div class="imp"><button type="button" id="impb"></button><input type="file" id="impf" accept=".json,.csv,.txt,application/json,text/csv" hidden><div id="imsg" role="status" aria-live="polite"></div><details><summary id="hsum"></summary><pre id="hpre"></pre></details></div>
 <div id="inputs"></div>
 </section>
 <section>
@@ -129,7 +134,7 @@ e.addEventListener("input",function(){var p=e.selectionStart,k=e.value.slice(0,p
 e.addEventListener("blur",function(){e.value=nf(e.value,true);render()})});
 function g(i){var v=parseFloat(el[i].value.replace(/\s/g,"").replace(",","."));return isFinite(v)?v:0}
 var EL=['Рӯйхати хароҷот','Список расходов'],EP=['Номи хароҷоти нав','Название новой статьи'],EA=['+ Илова кардан','+ Добавить'],ED=['Нест кардан','Удалить'];
-var E=[['Иҷора','Аренда'],['Логистика','Логистика'],['Музди меҳнат','Зарплата'],['Хизматрасонии коммуналӣ ва алоқа','Коммунальные услуги и связь'],['Хароҷоти дигар','Прочие расходы']].map(function(n){return {n:n,v:0}});
+var E=[['Иҷора','Аренда'],['Логистика','Логистика'],['Музди меҳнат','Зарплата'],['Хизматрасонии коммуналӣ ва алоқа','Коммунальные услуги и связь'],['Хадамоти оташнишонӣ','Пожарная служба'],['Тоҷикстандарт','Таджикстандарт'],['Экология','Экология'],['КВД «Хуҷандводоканал»','КВД «Хуҷандводоканал»'],['Хизматрасонии дастгоҳи кассавӣ','Услуги кассового аппарата'],['Хадамоти оташнишонӣ','Пожарная служба'],['Тоҷикстандарт','Таджикстандарт'],['Экология','Экология'],['КВДК Хуҷандводоканал','КВДК Хуҷандводоканал'],['Хизматрасонии дастгоҳи касса','Услуги кассовый аппарат'],['Хадамоти оташнишонӣ','Пожарная служба'],['Тоҷикстандарт','Таджикстандарт'],['Экология','Экология'],['КВД Хуҷандводоканал','КВД Хуҷандводоканал'],['Хизматрасонии дастгоҳи кассавӣ','Услуги кассовый аппарат'],['Ҷаримаҳо','Штрафы'],['Хароҷоти дигар','Прочие расходы']].map(function(n){return {n:n,v:0}});
 function pv(s){var v=parseFloat(s.replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:0}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function sumE(){var s=0;E.forEach(function(r){s+=r.v});el.opx.value=nf(s.toFixed(2),true)}
@@ -153,7 +158,7 @@ return {cv:p.cv,duty:duty,fee:p.fee,ivat:ivat,cust:duty+p.fee+ivat,net:net,ovat:
 function texts(){
 document.documentElement.lang=L?"ru":"tg";document.title=T.title[L];
 $("h1").textContent=T.title[L];$("lead").textContent=T.lead[L];$("h2in").textContent=T.inp[L];$("h2out").textContent=T.res[L];
-$("th0").textContent=T.ind[L];$("th1").textContent=T.v1[L];$("th2").textContent=T.v2[L];$("note").textContent=T.note[L];
+$("th0").textContent=T.ind[L];imtexts();$("th1").textContent=T.v1[L];$("th2").textContent=T.v2[L];$("note").textContent=T.note[L];
 F.forEach(function(x){document.querySelector('[data-f="'+x[0]+'"]').textContent=x[1+L];document.querySelector('[data-h="'+x[0]+'"]').textContent=x[3+L]});
 document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.l===L))})}
 function fx(a,b){
@@ -193,7 +198,47 @@ h+='<tr'+(r[5]?' class="key"':'')+'><td>'+r[1+L]+'<small>'+r[3+L]+'</small>'+(X[
 $("out").innerHTML=h}
 document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){
 L=+b.dataset.l;try{localStorage.setItem("lang",String(L))}catch(e){}texts();renderE();render()})});
-texts();renderE();render();
+var IM={btn:['Аз файл бор кардан (JSON/CSV)','Загрузить из файла (JSON/CSV)'],ok:['Бор шуд: ','Загружено: '],none:['Маълумоти фаҳмо ёфт нашуд.','Не найдено понятных данных.'],bad:['Файлро хонда нашуд.','Не удалось прочитать файл.'],sum:['Формати файл ва истинод','Формат файла и ссылки'],
+help:['Калидҳо: cv — арзиши гумрукӣ; duty — боҷ %; fee — ҳаққи гумрук; vat — ААИ %; mk — фоида бо фоиз %; tot — даромад бо ААИ; cit — андоз аз даромад %; div — андоз аз дивиденд %; opx — хароҷоти дигар (ҷамъ).\n\nJSON:\n{"cv":1000000,"duty":10,"fee":4190,"vat":14,"mk":20,"tot":12000000,"cit":25,"div":14,"expenses":[{"name":"Иҷора","amount":15000}]}\n\nCSV (калид;қимат):\ncv;1000000\nduty;10\nexpense;Иҷора;15000\n\nИстинод:\n?cv=1000000&duty=10&exp=Иҷора:15000;Логистика:2000&lang=tg','Ключи: cv — таможенная стоимость; duty — пошлина %; fee — таможенный сбор; vat — НДС %; mk — наценка %; tot — выручка с НДС; cit — налог на доходы %; div — налог на дивиденды %; opx — прочие расходы (сумма).\n\nJSON:\n{"cv":1000000,"duty":10,"fee":4190,"vat":14,"mk":20,"tot":12000000,"cit":25,"div":14,"expenses":[{"name":"Аренда","amount":15000}]}\n\nCSV (ключ;значение):\ncv;1000000\nduty;10\nexpense;Аренда;15000\n\nСсылка:\n?cv=1000000&duty=10&exp=Аренда:15000;Логистика:2000&lang=ru']};
+function imtexts(){$('impb').textContent=IM.btn[L];$('hsum').textContent=IM.sum[L];$('hpre').textContent=IM.help[L]}
+function msg(t,err){var m=$('imsg');m.textContent=t;m.className=err?'err':''}
+function applyData(d){
+var n=0;
+F.forEach(function(x){var id=x[0];if(id==='opx'||d[id]===undefined)return;el[id].value=nf(String(pv(String(d[id]))),true);n++});
+var list=d.exp;
+if(list&&list.length){
+E=E.filter(function(r){return typeof r.n!=='string'});E.forEach(function(r){r.v=0});
+list.forEach(function(it){var nm=String(it.n).trim(),k=nm.toLowerCase(),t=null;
+E.forEach(function(r){if(typeof r.n==='string'?r.n.toLowerCase()===k:(r.n[0].toLowerCase()===k||r.n[1].toLowerCase()===k))t=r});
+if(!t){t={n:nm,v:0};E.push(t)}t.v=pv(String(it.v));n++})
+}else if(d.opx!==undefined){
+E=E.filter(function(r){return typeof r.n!=='string'});E.forEach(function(r){r.v=0});E[E.length-1].v=pv(String(d.opx));n++}
+renderE();sumE();render();return n}
+function parseText(t){
+t=t.replace(/^\uFEFF/,'').trim();var d={};
+if(t.charAt(0)==='{'||t.charAt(0)==='['){var o;try{o=JSON.parse(t)}catch(e){return null}
+F.forEach(function(x){if(o[x[0]]!==undefined)d[x[0]]=o[x[0]]});
+var ex=o.expenses||o.exp;if(Array.isArray(ex))d.exp=ex.map(function(e){return {n:e.name||e.n||'',v:e.amount!==undefined?e.amount:e.v}}).filter(function(e){return String(e.n).trim()});
+return d}
+d.exp=[];
+t.split(/\r?\n/).forEach(function(line){if(!line.trim())return;
+var c=line.indexOf(';')>=0?line.split(';'):line.indexOf('\t')>=0?line.split('\t'):line.split(',');
+c=c.map(function(s){return s.trim().replace(/^"|"$/g,'')});var k=c[0].toLowerCase();
+if(k.indexOf('exp')===0&&c.length>=3)d.exp.push({n:c[1],v:c[2]});
+else if(c.length>=2&&F.some(function(x){return x[0]===k}))d[k]=c[1]});
+if(!d.exp.length)delete d.exp;return d}
+function fromParams(){
+var q=new URLSearchParams(location.search),h=location.hash.length>1&&location.hash.indexOf('=')>0?new URLSearchParams(location.hash.slice(1)):null,d={},any=false;
+function get(k){var v=q.get(k);if(v===null&&h)v=h.get(k);return v}
+F.forEach(function(x){var v=get(x[0]);if(v!==null){d[x[0]]=v;any=true}});
+var ex=get('exp');if(ex){d.exp=ex.split(';').map(function(s){var i=s.lastIndexOf(':');return i>0?{n:s.slice(0,i),v:s.slice(i+1)}:null}).filter(Boolean);any=true}
+var lg=get('lang');if(lg==='ru'||lg==='tg'){L=lg==='ru'?1:0;texts();renderE()}
+if(any){var n=applyData(d);msg(n?IM.ok[L]+n:IM.none[L],!n)}}
+$('impb').addEventListener('click',function(){$('impf').click()});
+$('impf').addEventListener('change',function(){var inp=this,f=inp.files[0];if(!f)return;
+f.arrayBuffer().then(function(buf){var t=new TextDecoder('utf-8').decode(buf);if(t.indexOf('\uFFFD')>=0)t=new TextDecoder('windows-1251').decode(buf);
+var d=parseText(t);if(!d){msg(IM.bad[L],true)}else{var n=applyData(d);if(n)msg(IM.ok[L]+n+' ('+f.name+')');else msg(IM.none[L],true)}inp.value=''}).catch(function(){msg(IM.bad[L],true)})});
+texts();renderE();render();fromParams();
 })();
 </script>
 </body>
