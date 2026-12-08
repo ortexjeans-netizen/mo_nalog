@@ -1,262 +1,420 @@
-<!DOCTYPE html>
-<html lang="tg">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ҳисоби андозҳо ва дивиденди ҶДММ</title>
-<style>
-:root{--bg:#f3f5f2;--card:#fff;--ink:#1c2a26;--mute:#5f6f69;--line:#d6ddd8;--acc:#1f6f5c;--accbg:#e2f0eb;--warn:#a23b2a;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b19;--card:#1d2724;--ink:#e6efeb;--mute:#9fb0a9;--line:#32403b;--acc:#5fc0a5;--accbg:#22382f;--warn:#e58a78;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#141b19;--card:#1d2724;--ink:#e6efeb;--mute:#9fb0a9;--line:#32403b;--acc:#5fc0a5;--accbg:#22382f;--warn:#e58a78;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif}
-main{max-width:1080px;margin:0 auto;padding:20px 16px 40px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}
-h1{font-size:1.55rem;line-height:1.25;margin:0 0 6px}
-.lead{color:var(--mute);margin:0;max-width:64ch}
-.lang{display:flex;gap:0;border:1px solid var(--acc);border-radius:6px;overflow:hidden}
-.lang button{font:inherit;font-size:.9rem;padding:6px 14px;border:0;background:transparent;color:var(--acc);cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--acc);color:var(--card)}
-.lang button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:820px){.grid{grid-template-columns:1fr}}
-section{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px}
-h2{font-size:1.05rem;margin:0 0 12px}
-label{display:block;margin:0 0 12px;font-size:.92rem}
-label span{display:block;font-weight:bold}
-label small{display:block;color:var(--mute);font-size:.8rem;line-height:1.3;margin-top:2px}
-input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);margin-top:4px}
-input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-.wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:520px;font-size:.92rem}
-th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-th:first-child,td:first-child{text-align:left}
-thead th{font-size:.85rem;color:var(--mute);border-bottom:2px solid var(--ink)}
-tr.grp td{text-align:left;font-weight:bold;background:var(--accbg);color:var(--acc)}
-td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-td small{display:block;color:var(--mute);font-size:.75rem;font-weight:normal;text-align:left}
-tr.key td{font-weight:bold;font-size:1.02rem;background:var(--accbg)}
-tr.key td.n{color:var(--acc)}
-.neg{color:var(--warn)}
-tbody tr td.n.chg{background:#ffe96b;color:#1c2a26}
-#fxw{margin-top:20px;border-top:2px solid var(--ink);padding-top:12px}#fxw h3{font-size:1rem;margin:0 0 8px}
-.fxb{padding:6px 0;border-bottom:1px solid var(--line);font-size:.86rem}.fxb b{display:block}
-.fx{font-variant-numeric:tabular-nums;color:var(--mute);padding:1px 4px;overflow-wrap:anywhere}.fx i{font-style:normal;font-weight:bold;color:var(--ink)}
-.fx.chg{background:#ffe96b;color:#1c2a26}.fx.chg i{color:#1c2a26}
-td .fx{display:block;font-size:.75rem;font-weight:normal;text-align:left;margin-top:2px}
-.imp{margin:0 0 14px}.imp button{font:inherit;font-size:.88rem;padding:7px 12px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:4px;cursor:pointer}
-.imp details{margin-top:8px;font-size:.8rem;color:var(--mute)}.imp summary{cursor:pointer}
-.imp pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:8px;font:11px/1.4 monospace;color:var(--ink)}
-#imsg{font-size:.82rem;margin-top:6px;color:var(--acc)}#imsg.err{color:var(--warn)}
-.exbox{border-left:3px solid var(--accbg);padding-left:10px;margin:-4px 0 14px}.exbox b{font-size:.85rem}
-.ex{display:flex;gap:6px;align-items:center;margin:6px 0}.ex span{flex:1;font-size:.88rem}.ex input{width:130px;margin:0;text-align:right}.ex #newn{flex:1;width:auto;text-align:left}
-.ex button{font:inherit;font-size:.85rem;padding:6px 10px;border:1px solid var(--acc);background:transparent;color:var(--acc);border-radius:4px;cursor:pointer}
-.note{color:var(--mute);font-size:.82rem;margin:12px 0 0}
-.gr{margin:6px 0;border:1px solid var(--line);border-radius:4px;padding:2px 8px}
-.gr summary{display:flex;justify-content:space-between;gap:8px;cursor:pointer;font-weight:bold;font-size:.88rem;padding:4px 0}
-.gr summary b{font-variant-numeric:tabular-nums;color:var(--acc);font-size:.85rem}
-.gr .ex{margin:6px 0 6px 12px}
-.ex.addr{flex-wrap:wrap}.ex select{font:inherit;font-size:.85rem;padding:6px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);max-width:170px}
-</style>
-</head>
-<body>
-<main>
-<header>
-<div><h1 id="h1"></h1><p class="lead" id="lead"></p></div>
-<div class="lang" role="group" aria-label="Забон / Язык">
-<button type="button" data-l="0" aria-pressed="true">Тоҷикӣ</button>
-<button type="button" data-l="1" aria-pressed="false">Русский</button>
-</div>
-</header>
-<div class="grid">
-<section>
-<h2 id="h2in"></h2>
-<div class="imp"><button type="button" id="impb"></button><input type="file" id="impf" accept=".json,.csv,.txt,application/json,text/csv" hidden><div id="imsg" role="status" aria-live="polite"></div><details><summary id="hsum"></summary><pre id="hpre"></pre></details></div>
-<div id="inputs"></div>
-</section>
-<section>
-<h2 id="h2out"></h2>
-<div class="wrap"><table>
-<thead><tr><th id="th0"></th><th id="th1"></th><th id="th2"></th></tr></thead>
-<tbody id="out"></tbody>
-</table></div>
-<p class="note" id="note"></p>
-</section>
-</div>
-</main>
-<script>
-(function(){
-var T={
-title:["Ҳисоби андозҳо ва дивиденди ҶДММ (Тоҷикистон)","Расчёт налогов и дивидендов ООО (Таджикистан)"],
-lead:["Параметрҳоро тағйир диҳед, ҳарду нақшаи фурӯш дарҳол аз нав ҳисоб мешаванд. Формулаҳо ҳамонанд, ки дар файли Excel-и шумо. Маблағҳо бо сомонӣ.","Измените параметры, и обе схемы продажи пересчитаются сразу. Формулы те же, что в вашем файле Excel. Суммы в сомони."],
-inp:["Маълумоти аввалия","Исходные данные"],
-res:["Натиҷаҳо","Результаты"],
-fx:["Тарзи ҳисоб бо маблағҳо","Как посчитано, с суммами"],
-ind:["Нишондиҳанда","Показатель"],
-v1:["Вариант 1: фоида бо фоиз бе ААИ","Вариант 1: наценка сверху, без НДС"],
-v2:["Вариант 2: маблағ бо ААИ дар дохил","Вариант 2: сумма с НДС внутри"],
-note:["Агар фоида пеш аз андозбандӣ манфӣ бошад, андоз аз даромад ва андоз аз дивиденд сифр гирифта мешаванд (дар файли Excel чунин санҷиш нест). Ин модели ҳисобист, на маслиҳати андоз: меъёрҳо ва тартибро дар мақомоти андоз аниқ кунед.","Если прибыль до налогообложения отрицательна, налог на доходы и налог на дивиденды принимаются равными нулю (в Excel-файле такой проверки нет). Это расчётная модель, а не налоговая консультация: ставки и порядок уточняйте в налоговом органе."]};
-var F=[
-["cv","Арзиши гумрукии партия","Таможенная стоимость партии","Асос барои боҷи гумрукӣ ва ААИ-и воридотӣ","База для пошлины и импортного НДС","1000000"],
-["duty","Боҷи гумрукии воридотӣ, %","Ввозная пошлина, %","0% барои ИДМ (бо СТ-1), масалан 10% барои дигар кишварҳо","0% для СНГ (с СТ-1), например 10% для прочих стран","10"],
-["fee","Ҳаққи гумрук барои расмиёт","Таможенный сбор за оформление","Тақрибан 450 доллар аз рӯи қурби Бонки миллии Тоҷикистон","Ориентир около $450 по курсу НБТ","4190"],
-["vat","Меъёри ААИ (андоз аз арзиши иловашуда), %","Ставка НДС, %","14% дар соли 2026 (13% аз соли 2027, аз рӯи файли шумо)","14% в 2026 г. (13% с 2027 г., по вашему файлу)","14"],
-["mk","Фоида бо фоиз ҳангоми фурӯш (вариант 1), %","Наценка при продаже (вариант 1), %","Ба арзиши гумрукӣ илова мешавад","Прибавляется к таможенной стоимости","20"],
-["tot","Даромад аз харидор бо ААИ (вариант 2)","Выручка от покупателя с НДС (вариант 2)","Маблағи собити фурӯш бо ҳисоби ААИ","Фиксированная сумма продажи с учётом НДС","12000000"],
-["cit","Андоз аз даромади шахсони ҳуқуқӣ, %","Налог на доходы юр. лиц, %","","","25"],
-["div","Андоз аз дивиденд, %","Налог на дивиденды, %","","","14"],
-["opx","Хароҷоти дигари амалиётӣ","Прочие операционные расходы","Ҷамъи рӯйхати хароҷоти зерин","Сумма списка расходов ниже","0"]];
-var R=[
-["g","Расмиёти гумрукӣ ва харид","Таможенное оформление и закупка"],
-["cv","Арзиши гумрукии мол","Таможенная стоимость товара","Харид ва интиқол то сарҳади ҶТ","Закупка плюс доставка до границы РТ"],
-["duty","Боҷи гумрукии воридотӣ","Ввозная таможенная пошлина","Арзиши гумрукӣ × меъёри боҷ","Таможенная стоимость × ставка пошлины"],
-["fee","Ҳаққи гумрук","Таможенный сбор","Ҳаққи собит ҳангоми расмиёт","Фиксированный сбор при оформлении"],
-["ivat","ААИ-и воридотӣ (дар гумрук пардохт шудааст)","Импортный НДС (уплачен на таможне)","(Арзиши гумрукӣ + боҷ) × меъёри ААИ","(Таможенная стоимость + пошлина) × ставка НДС"],
-["cust","Ҷамъи пардохтҳо дар гумрук","Итого платежей на таможне","Боҷ + ҳаққ + ААИ-и воридотӣ","Пошлина + сбор + импортный НДС"],
-["g","Фурӯши мол дар дохили Тоҷикистон","Реализация товара внутри Таджикистана"],
-["net","Даромад аз фурӯш бе ААИ","Выручка от реализации без НДС","Вар. 1: харид + фоида бо фоиз; вар. 2: маблағ бе ААИ","Вар. 1: закупка + наценка; вар. 2: сумма за вычетом НДС"],
-["ovat","ААИ-и ҳисобшуда аз фурӯш","Исходящий НДС с продаж","Даромад бе ААИ × меъёри ААИ","Выручка без НДС × ставка НДС"],
-["buyers","Маблағи умумӣ аз харидорон (бо ААИ)","Итоговая сумма от покупателей (с НДС)","Пардохти пурра аз харидорон","Полная оплата от покупателей"],
-["g","Андозҳо, фоидаи соф ва дивиденд","Налоги, чистая прибыль и дивиденды"],
-["vatpay","ААИ барои пардохт ба буҷет","НДС к доплате в бюджет","ААИ-и ҳисобшуда − ААИ-и воридотӣ (ҳисобкунӣ)","Исходящий НДС − импортный НДС (зачёт)"],
-["cost","Арзиши аслӣ ва хароҷоти амалиётӣ","Себестоимость и операционные расходы","Мол + боҷ + ҳаққ + хароҷоти дигар","Товар + пошлина + сбор + прочие расходы"],
-["pbt","Фоида пеш аз андозбандӣ","Прибыль до налогообложения","Даромад бе ААИ − хароҷот","Выручка без НДС − расходы"],
-["tax","Андоз аз даромади шахсони ҳуқуқӣ","Налог на доходы юридических лиц","Фоида пеш аз андоз × меъёр","Прибыль до налогообложения × ставка"],
-["np","Фоидаи софи ҶДММ пас аз андоз","Чистая прибыль ООО после налога","Асос барои тақсими дивиденд","База для распределения дивидендов"],
-["dtax","Андоз аз дивиденд","Налог на дивиденды","Фоидаи соф × меъёр","Чистая прибыль × ставка"],
-["nd","Дивиденди софи таъсисдиҳандагон","Чистые дивиденды учредителям","Бақия пас аз ҳамаи андозҳо","Остаток после всех налогов","key"],
-["all","Ҷамъи андоз ва ҳаққҳо ба буҷет","Всего налогов и сборов в бюджет","Боҷ + ҳаққ + ҳамаи ААИ + андоз аз даромад + андоз аз дивиденд","Пошлина + сбор + весь НДС + налог на доходы + налог на дивиденды","key"],
-["prep","ААИ-и воридотӣ, ки қаблан пардохт шудааст (пешпардохт)","Импортный НДС, уплаченный ранее (предоплата)","Дар гумрук пардохт шуда, аз ҷамъи андозҳо тарҳ мешавад","Уплачен на таможне, вычитается из общей суммы налогов"],
-["rem","Боқимонда барои пардохт ба буҷет","Остаток к уплате в бюджет","Ҷамъи андоз ва ҳаққҳо − ААИ-и воридотӣ (пешпардохт)","Всего налогов и сборов − импортный НДС (предоплата)","key"]];
-var L=0,el={},$=function(i){return document.getElementById(i)};
-try{if(localStorage.getItem("lang")==="1")L=1}catch(e){}
-var html="";
-F.forEach(function(x){html+='<label><span data-f="'+x[0]+'"></span><input id="'+x[0]+'" type="text" inputmode="decimal" autocomplete="off" value="'+x[5]+'"><small data-h="'+x[0]+'"></small></label>'});
-$("inputs").innerHTML=html;
-function nf(s,fin){s=s.replace(/[^\d.,]/g,"");var i=s.search(/[.,]/),ip=i<0?s:s.slice(0,i),dp=i<0?null:s.slice(i+1).replace(/[^\d]/g,"").slice(0,2);ip=ip.replace(/^0+(?=\d)/,"").replace(/\B(?=(\d{3})+(?!\d))/g,"\u00A0");if(fin){ip=ip||"0";dp=((dp||"")+"00").slice(0,2)}return dp===null?ip:ip+","+dp}
-F.forEach(function(x){var e=$(x[0]);el[x[0]]=e;e.value=nf(e.value,true);
-e.addEventListener("input",function(){var p=e.selectionStart,k=e.value.slice(0,p).replace(/[^\d.,]/g,"").length;e.value=nf(e.value,false);var n=0,q=0;while(q<e.value.length&&n<k){if(/[\d,]/.test(e.value[q]))n++;q++}e.setSelectionRange(q,q);render()});
-e.addEventListener("blur",function(){e.value=nf(e.value,true);render()})});
-function g(i){var v=parseFloat(el[i].value.replace(/\s/g,"").replace(",","."));return isFinite(v)?v:0}
-var EL=['Рӯйхати хароҷот','Список расходов'],EP=['Номи хароҷоти нав','Название новой статьи'],EA=['+ Илова кардан','+ Добавить'],ED=['Нест кардан','Удалить'];
-var E=[['Иҷора','Аренда',0],['Логистика','Логистика',2],['Музди меҳнат','Зарплата',2],['Хизматрасонии коммуналӣ ва алоқа','Коммунальные услуги и связь',0],['Хадамоти оташнишонӣ','Пожарная служба',1],['Тоҷикстандарт','Таджикстандарт',1],['Экология','Экология',1],['КВД Хуҷандводоканал','КВД Хуҷандводоканал',0],['Хизматрасонии дастгоҳи кассавӣ','Услуги кассовый аппарат',2],['Ҷаримаҳо','Штрафы',1],['Хароҷоти дигар','Прочие расходы',3]].map(function(n){return {n:n.slice(0,2),v:0,g:n[2]}});
-var GR=[['Иҷора ва хизматрасонии коммуналӣ','Аренда и коммунальные услуги'],['Мақомоти назоратӣ ва ҷаримаҳо','Контролирующие органы и штрафы'],['Фаъолияти амалиётӣ','Операционная деятельность'],['Дигар','Прочее']],OPEN=[true,true,true,true],EG=['Гурӯҳ:','Группа:'];
-function pv(s){var v=parseFloat(s.replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:0}
-function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function gsum(g){var s=0;E.forEach(function(r){if(r.g===g)s+=r.v});return s}
-function sumE(){var s=0;E.forEach(function(r){s+=r.v});el.opx.value=nf(s.toFixed(2),true);
-var x=$('exp');if(x&&x.querySelectorAll)x.querySelectorAll('[data-sub]').forEach(function(b){b.textContent=nf(gsum(+b.dataset.sub).toFixed(2),true)})}
-function bf(e,cb){e.addEventListener('input',function(){var p=e.selectionStart,k=e.value.slice(0,p).replace(/[^\d.,]/g,'').length;e.value=nf(e.value,false);var n=0,q=0;while(q<e.value.length&&n<k){if(/[\d,]/.test(e.value[q]))n++;q++}e.setSelectionRange(q,q);cb()});e.addEventListener('blur',function(){e.value=nf(e.value,true);cb()})}
-function renderE(){
-var h='<div class="exbox"><b>'+EL[L]+'</b>';
-GR.forEach(function(g,gi){
-h+='<details class="gr" data-g="'+gi+'"'+(OPEN[gi]?' open':'')+'><summary><span>'+g[L]+'</span><b data-sub="'+gi+'">'+nf(gsum(gi).toFixed(2),true)+'</b></summary>';
-E.forEach(function(r,i){if(r.g!==gi)return;var c=typeof r.n==='string';
-h+='<div class="ex"><span>'+esc(c?r.n:r.n[L])+'</span><input type="text" inputmode="decimal" autocomplete="off" data-i="'+i+'" value="'+nf(r.v.toFixed(2),true)+'">'+(c?'<button type="button" data-d="'+i+'" title="'+ED[L]+'" aria-label="'+ED[L]+'">\u00d7</button>':'')+'</div>'});
-h+='</details>'});
-h+='<div class="ex addr"><input type="text" id="newn" placeholder="'+EP[L]+'" aria-label="'+EP[L]+'"><select id="newg" aria-label="'+EG[L]+'">'+GR.map(function(g,i){return '<option value="'+i+'"'+(i===GR.length-1?' selected':'')+'>'+g[L]+'</option>'}).join('')+'</select><button type="button" id="adde">'+EA[L]+'</button></div></div>';
-$('exp').innerHTML=h;
-$('exp').querySelectorAll('[data-i]').forEach(function(e){var i=+e.dataset.i;bf(e,function(){E[i].v=pv(e.value);sumE();render()})});
-$('exp').querySelectorAll('[data-d]').forEach(function(b){b.addEventListener('click',function(){E.splice(+b.dataset.d,1);renderE();sumE();render()})});
-$('exp').querySelectorAll('details.gr').forEach(function(d){d.addEventListener('toggle',function(){OPEN[+d.dataset.g]=d.open})});
-function add(){var n=$('newn').value.trim(),gi=+$('newg').value;if(!n)return;E.push({n:n,v:0,g:gi});OPEN[gi]=true;renderE();sumE();render();var a=$('exp').querySelector('[data-i="'+(E.length-1)+'"]');if(a)a.focus()}
-$('adde').addEventListener('click',add);
-$('newn').addEventListener('keydown',function(ev){if(ev.key==='Enter'){ev.preventDefault();add()}})}
-el.opx.closest('label').insertAdjacentHTML('afterend','<div id="exp"></div>');el.opx.readOnly=true;
-function f(x){return x.toLocaleString(L?"ru-RU":"tg-TJ",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function calc(net,p){
-var duty=p.cv*p.d,ivat=(p.cv+duty)*p.v,ovat=net*p.v,vatpay=ovat-ivat,cost=p.cv+duty+p.fee+p.opx,pbt=net-cost,
-tax=Math.max(0,pbt)*p.c,np=pbt-tax,dtax=Math.max(0,np)*p.dv;
-return {cv:p.cv,duty:duty,fee:p.fee,ivat:ivat,cust:duty+p.fee+ivat,net:net,ovat:ovat,buyers:net+ovat,vatpay:vatpay,cost:cost,pbt:pbt,tax:tax,np:np,dtax:dtax,nd:np-dtax,all:duty+p.fee+ivat+vatpay+tax+dtax,prep:ivat,rem:duty+p.fee+vatpay+tax+dtax}}
-function texts(){
-document.documentElement.lang=L?"ru":"tg";document.title=T.title[L];
-$("h1").textContent=T.title[L];$("lead").textContent=T.lead[L];$("h2in").textContent=T.inp[L];$("h2out").textContent=T.res[L];
-$("th0").textContent=T.ind[L];imtexts();$("th1").textContent=T.v1[L];$("th2").textContent=T.v2[L];$("note").textContent=T.note[L];
-F.forEach(function(x){document.querySelector('[data-f="'+x[0]+'"]').textContent=x[1+L];document.querySelector('[data-h="'+x[0]+'"]').textContent=x[3+L]});
-document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.l===L))})}
-function fx(a,b){
-var m=f,P=function(i){return String(+g(i).toFixed(4))+'%'},ls=L?' (убыток: налог 0)':' (зиён: андоз 0)';
-var o={
-duty:function(A){return m(A.cv)+' × '+P('duty')+' = '+m(A.duty)},
-ivat:function(A){return '('+m(A.cv)+' + '+m(A.duty)+') × '+P('vat')+' = '+m(A.ivat)},
-cust:function(A){return m(A.duty)+' + '+m(A.fee)+' + '+m(A.ivat)+' = '+m(A.cust)},
-net:function(A,v){return v===1?m(A.cv)+' × (1 + '+P('mk')+') = '+m(A.net):m(g('tot'))+' ÷ (1 + '+P('vat')+') = '+m(A.net)},
-ovat:function(A){return m(A.net)+' × '+P('vat')+' = '+m(A.ovat)},
-buyers:function(A){return m(A.net)+' + '+m(A.ovat)+' = '+m(A.buyers)},
-vatpay:function(A){return m(A.ovat)+' − '+m(A.ivat)+' = '+m(A.vatpay)},
-cost:function(A){return m(A.cv)+' + '+m(A.duty)+' + '+m(A.fee)+' + '+m(g('opx'))+' = '+m(A.cost)},
-pbt:function(A){return m(A.net)+' − '+m(A.cost)+' = '+m(A.pbt)},
-tax:function(A){return m(A.pbt)+' × '+P('cit')+' = '+m(A.tax)+(A.pbt<0?ls:'')},
-np:function(A){return m(A.pbt)+' − '+m(A.tax)+' = '+m(A.np)},
-dtax:function(A){return m(A.np)+' × '+P('div')+' = '+m(A.dtax)+(A.np<0?ls:'')},
-nd:function(A){return m(A.np)+' − '+m(A.dtax)+' = '+m(A.nd)},
-all:function(A){return m(A.duty)+' + '+m(A.fee)+' + '+m(A.ivat)+' + '+m(A.vatpay)+' + '+m(A.tax)+' + '+m(A.dtax)+' = '+m(A.all)},
-prep:function(A){return '('+m(A.cv)+' + '+m(A.duty)+') × '+P('vat')+' = '+m(A.prep)},
-rem:function(A){return m(A.all)+' − '+m(A.prep)+' = '+m(A.rem)}};
-var X={};
-R.forEach(function(r){var id=r[0];if(id==='g'||!o[id])return;
-var s1=o[id](a,1),s2=o[id](b,2),c1=HL[id+'1']?' chg':'',c2=HL[id+'2']?' chg':'';
-X[id]=s1===s2?'<span class="fx'+(c1||c2)+'">'+s1+'</span>':'<span class="fx'+c1+'"><i>1:</i> '+s1+'</span><span class="fx'+c2+'"><i>2:</i> '+s2+'</span>'});
-return X}
-var PV={},HL={};
-function render(){
-var p={cv:g("cv"),d:g("duty")/100,fee:g("fee"),v:g("vat")/100,opx:g("opx"),c:g("cit")/100,dv:g("div")/100};
-var a=calc(p.cv*(1+g("mk")/100),p),b=calc(g("tot")/(1+p.v),p),h="";
-var nw={},ch={},any=false,k;R.forEach(function(r){if(r[0]!=="g"){nw[r[0]+"1"]=a[r[0]];nw[r[0]+"2"]=b[r[0]]}});
-for(k in nw){if(PV[k]!==undefined&&Math.abs(PV[k]-nw[k])>0.004){ch[k]=1;any=true}}
-if(any)HL=ch;PV=nw;
-var X=fx(a,b);
-R.forEach(function(r){
-if(r[0]==="g"){h+='<tr class="grp"><td colspan="3">'+r[1+L]+'</td></tr>';return}
-var x=a[r[0]],y=b[r[0]];
-h+='<tr'+(r[5]?' class="key"':'')+'><td>'+r[1+L]+'<small>'+r[3+L]+'</small>'+(X[r[0]]||'')+'</td><td class="n'+(x<0?' neg':'')+(HL[r[0]+"1"]?' chg':'')+'">'+f(x)+'</td><td class="n'+(y<0?' neg':'')+(HL[r[0]+"2"]?' chg':'')+'">'+f(y)+'</td></tr>'});
-$("out").innerHTML=h}
-document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){
-L=+b.dataset.l;try{localStorage.setItem("lang",String(L))}catch(e){}texts();renderE();render()})});
-var IM={btn:['Аз файл бор кардан (JSON/CSV)','Загрузить из файла (JSON/CSV)'],ok:['Бор шуд: ','Загружено: '],none:['Маълумоти фаҳмо ёфт нашуд.','Не найдено понятных данных.'],bad:['Файлро хонда нашуд.','Не удалось прочитать файл.'],sum:['Формати файл ва истинод','Формат файла и ссылки'],
-help:['Калидҳо: cv — арзиши гумрукӣ; duty — боҷ %; fee — ҳаққи гумрук; vat — ААИ %; mk — фоида бо фоиз %; tot — даромад бо ААИ; cit — андоз аз даромад %; div — андоз аз дивиденд %; opx — хароҷоти дигар (ҷамъ).\n\nJSON:\n{"cv":1000000,"duty":10,"fee":4190,"vat":14,"mk":20,"tot":12000000,"cit":25,"div":14,"expenses":[{"name":"Иҷора","amount":15000}]}\n\nCSV (калид;қимат):\ncv;1000000\nduty;10\nexpense;Иҷора;15000\n\nИстинод:\n?cv=1000000&duty=10&exp=Иҷора:15000;Логистика:2000&lang=tg','Ключи: cv — таможенная стоимость; duty — пошлина %; fee — таможенный сбор; vat — НДС %; mk — наценка %; tot — выручка с НДС; cit — налог на доходы %; div — налог на дивиденды %; opx — прочие расходы (сумма).\n\nJSON:\n{"cv":1000000,"duty":10,"fee":4190,"vat":14,"mk":20,"tot":12000000,"cit":25,"div":14,"expenses":[{"name":"Аренда","amount":15000}]}\n\nCSV (ключ;значение):\ncv;1000000\nduty;10\nexpense;Аренда;15000\n\nСсылка:\n?cv=1000000&duty=10&exp=Аренда:15000;Логистика:2000&lang=ru']};
-function imtexts(){$('impb').textContent=IM.btn[L];$('hsum').textContent=IM.sum[L];$('hpre').textContent=IM.help[L]}
-function msg(t,err){var m=$('imsg');m.textContent=t;m.className=err?'err':''}
-function applyData(d){
-var n=0;
-F.forEach(function(x){var id=x[0];if(id==='opx'||d[id]===undefined)return;el[id].value=nf(String(pv(String(d[id]))),true);n++});
-var list=d.exp;
-if(list&&list.length){
-E=E.filter(function(r){return typeof r.n!=='string'});E.forEach(function(r){r.v=0});
-list.forEach(function(it){var nm=String(it.n).trim(),k=nm.toLowerCase(),t=null;
-E.forEach(function(r){if(typeof r.n==='string'?r.n.toLowerCase()===k:(r.n[0].toLowerCase()===k||r.n[1].toLowerCase()===k))t=r});
-if(!t){t={n:nm,v:0,g:GR.length-1};E.push(t)}t.v=pv(String(it.v));n++})
-}else if(d.opx!==undefined){
-E=E.filter(function(r){return typeof r.n!=='string'});E.forEach(function(r){r.v=0});E[E.length-1].v=pv(String(d.opx));n++}
-renderE();sumE();render();return n}
-function parseText(t){
-t=t.replace(/^\uFEFF/,'').trim();var d={};
-if(t.charAt(0)==='{'||t.charAt(0)==='['){var o;try{o=JSON.parse(t)}catch(e){return null}
-F.forEach(function(x){if(o[x[0]]!==undefined)d[x[0]]=o[x[0]]});
-var ex=o.expenses||o.exp;if(Array.isArray(ex))d.exp=ex.map(function(e){return {n:e.name||e.n||'',v:e.amount!==undefined?e.amount:e.v}}).filter(function(e){return String(e.n).trim()});
-return d}
-d.exp=[];
-t.split(/\r?\n/).forEach(function(line){if(!line.trim())return;
-var c=line.indexOf(';')>=0?line.split(';'):line.indexOf('\t')>=0?line.split('\t'):line.split(',');
-c=c.map(function(s){return s.trim().replace(/^"|"$/g,'')});var k=c[0].toLowerCase();
-if(k.indexOf('exp')===0&&c.length>=3)d.exp.push({n:c[1],v:c[2]});
-else if(c.length>=2&&F.some(function(x){return x[0]===k}))d[k]=c[1]});
-if(!d.exp.length)delete d.exp;return d}
-function fromParams(){
-var q=new URLSearchParams(location.search),h=location.hash.length>1&&location.hash.indexOf('=')>0?new URLSearchParams(location.hash.slice(1)):null,d={},any=false;
-function get(k){var v=q.get(k);if(v===null&&h)v=h.get(k);return v}
-F.forEach(function(x){var v=get(x[0]);if(v!==null){d[x[0]]=v;any=true}});
-var ex=get('exp');if(ex){d.exp=ex.split(';').map(function(s){var i=s.lastIndexOf(':');return i>0?{n:s.slice(0,i),v:s.slice(i+1)}:null}).filter(Boolean);any=true}
-var lg=get('lang');if(lg==='ru'||lg==='tg'){L=lg==='ru'?1:0;texts();renderE()}
-if(any){var n=applyData(d);msg(n?IM.ok[L]+n:IM.none[L],!n)}}
-$('impb').addEventListener('click',function(){$('impf').click()});
-$('impf').addEventListener('change',function(){var inp=this,f=inp.files[0];if(!f)return;
-f.arrayBuffer().then(function(buf){var t=new TextDecoder('utf-8').decode(buf);if(t.indexOf('\uFFFD')>=0)t=new TextDecoder('windows-1251').decode(buf);
-var d=parseText(t);if(!d){msg(IM.bad[L],true)}else{var n=applyData(d);if(n)msg(IM.ok[L]+n+' ('+f.name+')');else msg(IM.none[L],true)}inp.value=''}).catch(function(){msg(IM.bad[L],true)})});
-texts();renderE();render();fromParams();
-})();
-</script>
-</body>
-</html>
+# -*- coding: utf-8 -*-
+"""Ҳисоби андозҳо ва дивиденди ҶДММ (Тоҷикистон) / Расчёт налогов и дивидендов ООО (Таджикистан).
+Формулаҳо / формулы: raschet_nalogov_ooo_tajikistan.xlsm."""
+
+# (калид, тоҷикӣ, русӣ, қимати пешфарз)
+FIELDS = [
+    ("cv", "Арзиши гумрукии партия (сомонӣ)", "Таможенная стоимость партии (сомони)", "1000000"),
+    ("duty", "Боҷи гумрукии воридотӣ, %", "Ввозная таможенная пошлина, %", "10"),
+    ("fee", "Ҳаққи гумрук барои расмиёт (сомонӣ)", "Таможенный сбор за оформление (сомони)", "4190"),
+    ("vat", "Меъёри ААИ (андоз аз арзиши иловашуда), %", "Ставка НДС, %", "14"),
+    ("mk", "Фоида бо фоиз ҳангоми фурӯш (вариант 1), %", "Наценка при продаже (вариант 1), %", "20"),
+    ("tot", "Даромад бо ААИ (вариант 2, сомонӣ)", "Выручка с НДС (вариант 2, сомони)", "12000000"),
+    ("cit", "Андоз аз даромади шахсони ҳуқуқӣ, %", "Налог на доходы юр. лиц, %", "25"),
+    ("div", "Андоз аз дивиденд, %", "Налог на дивиденды, %", "14"),
+    ("opx", "Хароҷоти дигари амалиётӣ (сомонӣ)", "Прочие операционные расходы (сомони)", "0"),
+]
+
+ROWS = [
+    ("cv", "Арзиши гумрукии мол", "Таможенная стоимость товара"),
+    ("duty", "Боҷи гумрукии воридотӣ", "Ввозная таможенная пошлина"),
+    ("fee", "Ҳаққи гумрук", "Таможенный сбор"),
+    ("ivat", "ААИ-и воридотӣ (дар гумрук пардохт шудааст)", "Импортный НДС (уплачен на таможне)"),
+    ("cust", "Ҷамъи пардохтҳо дар гумрук", "Итого платежей на таможне"),
+    ("net", "Даромад аз фурӯш бе ААИ", "Выручка от реализации без НДС"),
+    ("ovat", "ААИ-и ҳисобшуда аз фурӯш", "Исходящий НДС с продаж"),
+    ("buyers", "Маблағи умумӣ аз харидорон (бо ААИ)", "Итоговая сумма от покупателей (с НДС)"),
+    ("vatpay", "ААИ барои пардохт ба буҷет", "НДС к доплате в бюджет"),
+    ("cost", "Арзиши аслӣ ва хароҷоти амалиётӣ", "Себестоимость и операционные расходы"),
+    ("pbt", "Фоида пеш аз андозбандӣ", "Прибыль до налогообложения"),
+    ("tax", "Андоз аз даромади шахсони ҳуқуқӣ", "Налог на доходы юридических лиц"),
+    ("np", "Фоидаи софи ҶДММ пас аз андоз", "Чистая прибыль ООО после налога"),
+    ("dtax", "Андоз аз дивиденд", "Налог на дивиденды"),
+    ("nd", "Дивиденди софи таъсисдиҳандагон", "Чистые дивиденды учредителям"),
+    ("all", "Ҷамъи андоз ва ҳаққҳо ба буҷет", "Всего налогов и сборов в бюджет"),
+    ("prep", "ААИ-и воридотӣ, ки қаблан пардохт шудааст (пешпардохт)", "Импортный НДС, уплаченный ранее (предоплата)"),
+    ("rem", "Боқимонда барои пардохт ба буҷет", "Остаток к уплате в бюджет"),
+]
+
+NOTES = {
+    "cv": ("Харид ва интиқол то сарҳади ҶТ", "Закупка плюс доставка до границы РТ"),
+    "duty": ("Арзиши гумрукӣ × меъёри боҷ", "Таможенная стоимость × ставка пошлины"),
+    "fee": ("Ҳаққи собит ҳангоми расмиёт", "Фиксированный сбор при оформлении"),
+    "ivat": ("(Арзиши гумрукӣ + боҷ) × меъёри ААИ", "(Таможенная стоимость + пошлина) × ставка НДС"),
+    "cust": ("Боҷ + ҳаққ + ААИ-и воридотӣ", "Пошлина + сбор + импортный НДС"),
+    "net": ("Вар. 1: харид + фоида бо фоиз; вар. 2: маблағ бе ААИ", "Вар. 1: закупка + наценка; вар. 2: сумма за вычетом НДС"),
+    "ovat": ("Даромад бе ААИ × меъёри ААИ", "Выручка без НДС × ставка НДС"),
+    "buyers": ("Пардохти пурра аз харидорон", "Полная оплата от покупателей"),
+    "vatpay": ("ААИ-и ҳисобшуда − ААИ-и воридотӣ (ҳисобкунӣ)", "Исходящий НДС − импортный НДС (зачёт)"),
+    "cost": ("Мол + боҷ + ҳаққ + хароҷоти дигар", "Товар + пошлина + сбор + прочие расходы"),
+    "pbt": ("Даромад бе ААИ − хароҷот", "Выручка без НДС − расходы"),
+    "tax": ("Фоида пеш аз андоз × меъёр", "Прибыль до налогообложения × ставка"),
+    "np": ("Асос барои тақсими дивиденд", "База для распределения дивидендов"),
+    "dtax": ("Фоидаи соф × меъёр", "Чистая прибыль × ставка"),
+    "nd": ("Бақия пас аз ҳамаи андозҳо", "Остаток после всех налогов"),
+    "all": ("Боҷ + ҳаққ + ҳамаи ААИ + андоз аз даромад + андоз аз дивиденд",
+            "Пошлина + сбор + весь НДС + налог на доходы + налог на дивиденды"),
+    "prep": ("Дар гумрук пардохт шуда, аз ҷамъи андозҳо тарҳ мешавад",
+             "Уплачен на таможне, вычитается из общей суммы налогов"),
+    "rem": ("Ҷамъи андоз ва ҳаққҳо − ААИ-и воридотӣ (пешпардохт)",
+            "Всего налогов и сборов − импортный НДС (предоплата)"),
+}
+
+TEXT = {
+    "title": ("Ҳисоби андозҳо ва дивиденди ҶДММ (Тоҷикистон)", "Расчёт налогов и дивидендов ООО (Таджикистан)"),
+    "inputs": ("Маълумоти аввалия", "Исходные данные"),
+    "indicator": ("Нишондиҳанда", "Показатель"),
+    "v1": ("Вариант 1: фоида бо фоиз бе ААИ", "Вариант 1: наценка без НДС"),
+    "v2": ("Вариант 2: маблағ бо ААИ", "Вариант 2: сумма с НДС"),
+    "err": ("Ба ҳамаи майдонҳо рақам ворид кунед.", "Введите числа во все поля."),
+    "note": ("Агар фоида пеш аз андоз манфӣ бошад, андозҳо сифр гирифта мешаванд. Ин модели ҳисобист, на маслиҳати андоз.",
+             "Если прибыль до налогообложения отрицательна, налоги принимаются равными нулю. Это расчётная модель, а не налоговая консультация."),
+    "lang": ("Забон:", "Язык:"),
+    "fx": ("Тарзи ҳисоб бо маблағҳо", "Как посчитано, с суммами"),
+    "exp_btn": ("Рӯйхати хароҷот…", "Список расходов…"),
+    "exp_title": ("Хароҷоти дигари амалиётӣ", "Прочие операционные расходы"),
+    "exp_new": ("Хароҷоти нав:", "Новая статья:"),
+    "exp_add": ("Илова кардан", "Добавить"),
+    "exp_total": ("Ҷамъ:", "Итого:"),
+}
+
+
+def calc(net, cv, d, fee, v, opx, c, dv):
+    duty = cv * d
+    ivat = (cv + duty) * v
+    ovat = net * v
+    vatpay = ovat - ivat
+    cost = cv + duty + fee + opx
+    pbt = net - cost
+    tax = max(0.0, pbt) * c
+    np_ = pbt - tax
+    dtax = max(0.0, np_) * dv
+    return {
+        "cv": cv, "duty": duty, "fee": fee, "ivat": ivat,
+        "cust": duty + fee + ivat, "net": net, "ovat": ovat,
+        "buyers": net + ovat, "vatpay": vatpay, "cost": cost, "pbt": pbt,
+        "tax": tax, "np": np_, "dtax": dtax, "nd": np_ - dtax,
+        "all": duty + fee + ivat + vatpay + tax + dtax,
+        "prep": ivat,
+        "rem": duty + fee + vatpay + tax + dtax,
+    }
+
+
+def compute(p):
+    """p: қиматҳо (фоизҳо ба фоиз) / значения (проценты в процентах)."""
+    d, v, c, dv = p["duty"] / 100, p["vat"] / 100, p["cit"] / 100, p["div"] / 100
+    a = calc(p["cv"] * (1 + p["mk"] / 100), p["cv"], d, p["fee"], v, p["opx"], c, dv)
+    b = calc(p["tot"] / (1 + v), p["cv"], d, p["fee"], v, p["opx"], c, dv)
+    return a, b
+
+
+def fmt(x):
+    return f"{x:,.2f}".replace(",", " ").replace(".", ",")
+
+
+def nf(s, final=False):
+    """Молиявӣ формат / финансовый формат: 1 000 000,00"""
+    s = "".join(c for c in s if c in "0123456789.,")
+    idx = [j for j, c in enumerate(s) if c in ".,"]
+    if idx:
+        ip = s[:idx[0]]
+        dp = "".join(c for c in s[idx[0] + 1:] if c.isdigit())[:2]
+    else:
+        ip, dp = s, None
+    ip = f"{int(ip):,}".replace(",", " ") if ip else ""
+    if final:
+        ip = ip or "0"
+        dp = ((dp or "") + "00")[:2]
+    return ip if dp is None else f"{ip},{dp}"
+
+
+def formulas(A, v, p, i):
+    """Формулаҳо бо маблағҳо / формулы с суммами для одного варианта."""
+    m = fmt
+    pc = lambda k: f"{p[k]:g}%"
+    loss = (" (зиён: андоз 0)", " (убыток: налог 0)")[i]
+    net = (f"{m(A['cv'])} × (1 + {pc('mk')}) = {m(A['net'])}" if v == 1
+           else f"{m(p['tot'])} ÷ (1 + {pc('vat')}) = {m(A['net'])}")
+    return {
+        "duty": f"{m(A['cv'])} × {pc('duty')} = {m(A['duty'])}",
+        "ivat": f"({m(A['cv'])} + {m(A['duty'])}) × {pc('vat')} = {m(A['ivat'])}",
+        "cust": f"{m(A['duty'])} + {m(A['fee'])} + {m(A['ivat'])} = {m(A['cust'])}",
+        "net": net,
+        "ovat": f"{m(A['net'])} × {pc('vat')} = {m(A['ovat'])}",
+        "buyers": f"{m(A['net'])} + {m(A['ovat'])} = {m(A['buyers'])}",
+        "vatpay": f"{m(A['ovat'])} − {m(A['ivat'])} = {m(A['vatpay'])}",
+        "cost": f"{m(A['cv'])} + {m(A['duty'])} + {m(A['fee'])} + {m(p['opx'])} = {m(A['cost'])}",
+        "pbt": f"{m(A['net'])} − {m(A['cost'])} = {m(A['pbt'])}",
+        "tax": f"{m(A['pbt'])} × {pc('cit')} = {m(A['tax'])}" + (loss if A["pbt"] < 0 else ""),
+        "np": f"{m(A['pbt'])} − {m(A['tax'])} = {m(A['np'])}",
+        "dtax": f"{m(A['np'])} × {pc('div')} = {m(A['dtax'])}" + (loss if A["np"] < 0 else ""),
+        "nd": f"{m(A['np'])} − {m(A['dtax'])} = {m(A['nd'])}",
+        "all": (f"{m(A['duty'])} + {m(A['fee'])} + {m(A['ivat'])} + {m(A['vatpay'])} + "
+                f"{m(A['tax'])} + {m(A['dtax'])} = {m(A['all'])}"),
+        "prep": f"({m(A['cv'])} + {m(A['duty'])}) × {pc('vat')} = {m(A['prep'])}",
+        "rem": f"{m(A['all'])} − {m(A['prep'])} = {m(A['rem'])}",
+    }
+
+
+def main():
+    import tkinter as tk
+    from tkinter import ttk
+
+    root = tk.Tk()
+    root.geometry("1100x820")
+    lang = tk.IntVar(value=0)  # 0 = тоҷикӣ, 1 = русӣ
+
+    top = ttk.Frame(root, padding=(10, 8))
+    top.pack(fill="x")
+    lang_lbl = ttk.Label(top)
+    lang_lbl.pack(side="left")
+    ttk.Radiobutton(top, text="Тоҷикӣ", variable=lang, value=0).pack(side="left", padx=6)
+    ttk.Radiobutton(top, text="Русский", variable=lang, value=1).pack(side="left")
+
+    body = ttk.Frame(root, padding=10)
+    body.pack(fill="both", expand=True)
+    left = ttk.Frame(body)
+    left.pack(side="left", fill="y")
+    right = ttk.Frame(body)
+    right.pack(side="left", fill="both", expand=True, padx=(12, 0))
+
+    def reformat(e, final):
+        text = e.get()
+        k = sum(c in "0123456789.," for c in text[:e.index("insert")])
+        new = nf(text, final)
+        if new != text:
+            e.delete(0, "end")
+            e.insert(0, new)
+            n = q = 0
+            while q < len(new) and n < k:
+                if new[q] in "0123456789,":
+                    n += 1
+                q += 1
+            e.icursor(q)
+
+    head = ttk.Label(left, font=("Arial", 12, "bold"))
+    head.pack(anchor="w", pady=(0, 6))
+    vars_, labels = {}, {}
+    for key, _tj, _ru, default in FIELDS:
+        lb = ttk.Label(left)
+        lb.pack(anchor="w")
+        sv = tk.StringVar(value=nf(default, True))
+        ent = ttk.Entry(left, textvariable=sv, width=34)
+        ent.pack(anchor="w", pady=(0, 6))
+        if key == "opx":
+            ent.config(state="readonly")
+        else:
+            ent.bind("<KeyRelease>", lambda ev, e=ent: reformat(e, False))
+            ent.bind("<FocusOut>", lambda ev, e=ent: reformat(e, True))
+        vars_[key], labels[key] = sv, lb
+
+    GROUPS = (
+        ("Иҷора ва хизматрасонии коммуналӣ", "Аренда и коммунальные услуги"),
+        ("Мақомоти назоратӣ ва ҷаримаҳо", "Контролирующие органы и штрафы"),
+        ("Фаъолияти амалиётӣ", "Операционная деятельность"),
+        ("Дигар", "Прочее"),
+    )
+    DEFAULTS = (
+        ("Иҷора", "Аренда", 0),
+        ("Логистика", "Логистика", 2),
+        ("Музди меҳнат", "Зарплата", 2),
+        ("Хизматрасонии коммуналӣ ва алоқа", "Коммунальные услуги и связь", 0),
+        ("Хадамоти оташнишонӣ", "Пожарная служба", 1),
+        ("Тоҷикстандарт", "Таджикстандарт", 1),
+        ("Экология", "Экология", 1),
+        ("КВД Хуҷандводоканал", "КВД Хуҷандводоканал", 0),
+        ("Хизматрасонии дастгоҳи кассавӣ", "Услуги кассовый аппарат", 2),
+        ("Ҷаримаҳо", "Штрафы", 1),
+        ("Хароҷоти дигар", "Прочие расходы", 3),
+    )
+    exp = [{"n": (tj, ru), "sv": tk.StringVar(value="0,00"), "custom": False, "g": g}
+           for tj, ru, g in DEFAULTS]
+    subs = [tk.StringVar(value="0,00") for _ in GROUPS]
+    opened = [True] * len(GROUPS)
+    dlg = [None]
+
+    def pv(text):
+        try:
+            return float(text.replace(" ", "").replace(",", ".") or 0)
+        except ValueError:
+            return 0.0
+
+    def exp_total():
+        vars_["opx"].set(nf(f"{sum(pv(r['sv'].get()) for r in exp):.2f}", True))
+        for gi, sv in enumerate(subs):
+            sv.set(nf(f"{sum(pv(r['sv'].get()) for r in exp if r['g'] == gi):.2f}", True))
+
+    def build_exp():
+        d = dlg[0]
+        if not d or not d.winfo_exists():
+            return
+        for w in d.winfo_children():
+            w.destroy()
+        i = lang.get()
+        d.title(TEXT["exp_title"][i])
+        f = ttk.Frame(d, padding=10)
+        f.pack(fill="both")
+        for gi, g in enumerate(GROUPS):
+            head = ttk.Frame(f)
+            head.pack(fill="x", pady=(8, 2))
+
+            def toggle(gi=gi):
+                opened[gi] = not opened[gi]
+                build_exp()
+
+            ttk.Button(head, text=("▼ " if opened[gi] else "▶ ") + g[i], command=toggle).pack(side="left")
+            ttk.Label(head, textvariable=subs[gi], font=("Arial", 10, "bold")).pack(side="right")
+            if not opened[gi]:
+                continue
+            for r in exp:
+                if r["g"] != gi:
+                    continue
+                row = ttk.Frame(f)
+                row.pack(fill="x", pady=2, padx=(28, 0))
+                name = r["n"][i] if isinstance(r["n"], tuple) else r["n"]
+                ttk.Label(row, text=name, width=36).pack(side="left")
+                e = ttk.Entry(row, textvariable=r["sv"], width=18, justify="right")
+                e.pack(side="left")
+                e.bind("<KeyRelease>", lambda ev, e=e: (reformat(e, False), exp_total()))
+                e.bind("<FocusOut>", lambda ev, e=e: (reformat(e, True), exp_total()))
+                if r["custom"]:
+                    ttk.Button(row, text="×", width=3,
+                               command=lambda r=r: (exp.remove(r), build_exp(), exp_total())).pack(side="left", padx=4)
+        newv = tk.StringVar()
+        add_row = ttk.Frame(f)
+        add_row.pack(fill="x", pady=(12, 4))
+        ttk.Label(add_row, text=TEXT["exp_new"][i]).pack(side="left")
+        ne = ttk.Entry(add_row, textvariable=newv, width=24)
+        ne.pack(side="left", padx=6)
+        cb = ttk.Combobox(add_row, values=[g[i] for g in GROUPS], state="readonly", width=30)
+        cb.current(len(GROUPS) - 1)
+        cb.pack(side="left", padx=(0, 6))
+
+        def add():
+            nm = newv.get().strip()
+            if nm:
+                gi = max(cb.current(), 0)
+                exp.append({"n": nm, "sv": tk.StringVar(value="0,00"), "custom": True, "g": gi})
+                opened[gi] = True
+                build_exp()
+                exp_total()
+
+        ne.bind("<Return>", lambda ev: add())
+        ttk.Button(add_row, text=TEXT["exp_add"][i], command=add).pack(side="left")
+        tot = ttk.Frame(f)
+        tot.pack(fill="x", pady=(10, 0))
+        ttk.Label(tot, text=TEXT["exp_total"][i], font=("Arial", 11, "bold")).pack(side="left")
+        ttk.Label(tot, textvariable=vars_["opx"], font=("Arial", 11, "bold")).pack(side="left", padx=6)
+
+    def open_exp():
+        if dlg[0] and dlg[0].winfo_exists():
+            dlg[0].lift()
+            return
+        dlg[0] = tk.Toplevel(root)
+        dlg[0].transient(root)
+        build_exp()
+
+    exp_btn = ttk.Button(left, command=open_exp)
+    exp_btn.pack(anchor="w", pady=(0, 6))
+
+    YELLOW = "#fff176"
+    heads_f = tk.Frame(right)
+    heads_f.pack(fill="x", padx=(0, 17))
+    DEF = heads_f.cget("bg")
+    heads_f.columnconfigure(0, weight=1)
+    heads_f.columnconfigure(1, minsize=170)
+    heads_f.columnconfigure(2, minsize=170)
+    heads = []
+    for c in range(3):
+        hd = tk.Label(heads_f, font=("Arial", 9, "bold"), anchor="w" if c == 0 else "e",
+                      justify="left" if c == 0 else "right", wraplength=0 if c == 0 else 165)
+        hd.grid(row=0, column=c, sticky="ew", padx=2, pady=(0, 4))
+        heads.append(hd)
+    body_f = tk.Frame(right)
+    body_f.pack(fill="both", expand=True)
+    canvas = tk.Canvas(body_f, highlightthickness=0, bg=DEF)
+    vsb = ttk.Scrollbar(body_f, orient="vertical", command=canvas.yview)
+    canvas.configure(yscrollcommand=vsb.set)
+    vsb.pack(side="right", fill="y")
+    canvas.pack(side="left", fill="both", expand=True)
+    grid = tk.Frame(canvas, bg=DEF)
+    win = canvas.create_window((0, 0), window=grid, anchor="nw")
+    grid.bind("<Configure>", lambda ev: canvas.configure(scrollregion=canvas.bbox("all")))
+    canvas.bind("<Configure>", lambda ev: canvas.itemconfigure(win, width=ev.width))
+    canvas.bind_all("<MouseWheel>", lambda ev: canvas.yview_scroll(int(-ev.delta / 120), "units"))
+    grid.columnconfigure(0, weight=1)
+    grid.columnconfigure(1, minsize=170)
+    grid.columnconfigure(2, minsize=170)
+    cells = {}
+    for r, (key, _tj, _ru) in enumerate(ROWS):
+        fnt = ("Arial", 10, "bold" if key in ("nd", "all", "rem") else "normal")
+        nmf = tk.Frame(grid, bg=DEF)
+        nmf.grid(row=r, column=0, sticky="ew", padx=2, pady=3)
+        t = tk.Label(nmf, anchor="w", justify="left", font=("Arial", 10, "bold" if key in ("nd", "all", "rem") else "normal"))
+        t.pack(anchor="w")
+        dl = tk.Label(nmf, anchor="w", justify="left", wraplength=400, font=("Arial", 8), fg="#555555")
+        dl.pack(anchor="w", fill="x")
+        c1 = tk.Label(grid, anchor="ne", font=fnt)
+        c1.grid(row=r, column=1, sticky="new", padx=2, pady=3)
+        c2 = tk.Label(grid, anchor="ne", font=fnt)
+        c2.grid(row=r, column=2, sticky="new", padx=2, pady=3)
+        cells[key] = (t, dl, c1, c2)
+    prev, hl = {}, set()
+    status = ttk.Label(right, foreground="#a23b2a")
+    status.pack(anchor="w", pady=(6, 0))
+    note = ttk.Label(right, wraplength=560, justify="left")
+    note.pack(anchor="w", pady=(4, 0))
+
+    def refresh(*_):
+        i = lang.get()
+        root.title(TEXT["title"][i])
+        lang_lbl.config(text=TEXT["lang"][i])
+        head.config(text=TEXT["inputs"][i])
+        exp_btn.config(text=TEXT["exp_btn"][i])
+        note.config(text=TEXT["note"][i])
+        for key, tj, ru, _d in FIELDS:
+            labels[key].config(text=(tj, ru)[i])
+        for hd, k in zip(heads, ("indicator", "v1", "v2")):
+            hd.config(text=TEXT[k][i])
+        try:
+            p = {k: float(s.get().replace(" ", "").replace(",", ".") or 0) for k, s in vars_.items()}
+        except ValueError:
+            status.config(text=TEXT["err"][i])
+            return
+        status.config(text="")
+        a, b = compute(p)
+        new = {}
+        for key, _tj, _ru in ROWS:
+            new[key, 1], new[key, 2] = a[key], b[key]
+        changed = {k for k, v in new.items() if k in prev and abs(prev[k] - v) > 0.004}
+        if changed:
+            hl.clear()
+            hl.update(changed)
+        prev.clear()
+        prev.update(new)
+        f1, f2 = formulas(a, 1, p, i), formulas(b, 2, p, i)
+        for key, tj, ru in ROWS:
+            t, dl, c1, c2 = cells[key]
+            t.config(text=(tj, ru)[i])
+            lines = [NOTES[key][i]]
+            if key in f1:
+                if f1[key] == f2[key]:
+                    lines.append(f1[key])
+                else:
+                    lines += ["1: " + f1[key], "2: " + f2[key]]
+            moved = (key, 1) in hl or (key, 2) in hl
+            dl.config(text="\n".join(lines), bg=YELLOW if moved else DEF, fg="black" if moved else "#555555")
+            for col, w, v in ((1, c1, a[key]), (2, c2, b[key])):
+                on = (key, col) in hl
+                w.config(text=fmt(v), bg=YELLOW if on else DEF, fg="black")
+
+    for s in vars_.values():
+        s.trace_add("write", refresh)
+    lang.trace_add("write", refresh)
+    lang.trace_add("write", lambda *_: build_exp())
+    refresh()
+    root.mainloop()
+
+
+if __name__ == "__main__":
+    main()
